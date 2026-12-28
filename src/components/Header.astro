@@ -1,12 +1,13 @@
 ---
 import Logo from './Logo.astro';
 const GITHUB = 'https://github.com/hangar-ops/hangar';
+const DOCS = 'https://hangar-ops.github.io/hangar/';
 const base = import.meta.env.BASE_URL; // "/" or "/dev/"
 const nav = [
   { label: 'Control', href: `${base}#control` },
   { label: 'New automation', href: `${base}#new` },
   { label: 'Inbox', href: `${base}#inbox` },
-  { label: 'Docs', href: `${base}docs` },
+  { label: 'Docs', href: DOCS },
   { label: 'Changelog', href: `${base}changelog` },
 ];
 ---

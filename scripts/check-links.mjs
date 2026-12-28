@@ -6,6 +6,8 @@ import { join } from 'node:path';
 
 const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/');
 const origin = 'https://hangar-ops.github.io';
+// The docs site is another Pages site on the same origin (hangar-ops/hangar, under /hangar/): not this build's.
+const SIBLINGS = ['/hangar/'];
 const dist = new URL('../dist/', import.meta.url).pathname;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const bad = [];
@@ -21,6 +23,7 @@ function check(from, ref, at = `${origin}${base}`) {
   let url;
   try { url = new URL(ref, at); } catch { bad.push(`${from}: unparseable ${ref}`); return; }
   if (url.origin !== origin) return; // external
+  if (SIBLINGS.some((p) => url.pathname.startsWith(p))) return; // another site on this origin
   checked++;
   if (!url.pathname.startsWith(base)) { bad.push(`${from}: ${ref} is outside the base ${base}`); return; }
   if (!resolves(decodeURIComponent(url.pathname.slice(base.length)))) bad.push(`${from}: ${ref} does not exist`);

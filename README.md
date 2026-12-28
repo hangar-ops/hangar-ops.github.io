@@ -24,7 +24,7 @@ the page says so and links to the releases instead of failing the build.
 
 - `/` the landing page, composed from `src/components/*`
 - `/changelog` built from the releases
-- `/docs` links to the Markdown docs in the Hangar repository; it does not copy them
+- the header's Docs link goes to the docs site, https://hangar-ops.github.io/hangar/, built from the Hangar repository's `docs/` (`docs/site/` there); this site does not copy them
 
 ## Deploy
 

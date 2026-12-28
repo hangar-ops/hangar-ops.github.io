@@ -15,7 +15,7 @@ Hangar runs on your Mac; release builds also exist for Linux (x86_64, or ARM64 f
 
 - [Home](${u('')}): what Hangar is, how it keeps you in control, install
 - [Changelog](${u('changelog')}): every release, built from GitHub releases
-- [Docs](${u('docs')}): where the documentation lives
+- [Docs](https://hangar-ops.github.io/hangar/): the documentation site
 
 ## Documentation (in the repository)
 
