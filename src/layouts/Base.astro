@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const base = import.meta.env.BASE_URL; // "/hangar/" or "/hangar/dev/"
+const base = import.meta.env.BASE_URL; // "/" or "/dev/"
 const {
   title = 'Hangar: let AI agents do recurring work unattended, and still trust what they do',
   description = 'Hangar is a local-first control plane for Claude Code, Codex and Antigravity. It confines each run, keeps outward actions waiting for your approval unless you have set an action to auto (it goes at once, inside its contract if it has one), and learns from your decisions.',
@@ -29,7 +29,7 @@ const jsonLd = {
   operatingSystem: 'macOS, Linux',
   description,
   url: new URL(base, Astro.site).href,
-  codeRepository: 'https://github.com/PawanSikawat/hangar',
+  codeRepository: 'https://github.com/hangar-ops/hangar',
   license: 'https://spdx.org/licenses/MIT.html https://spdx.org/licenses/Apache-2.0.html',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };

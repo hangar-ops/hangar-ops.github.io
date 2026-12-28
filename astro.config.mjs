@@ -2,13 +2,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// GitHub Pages project site. main builds with base "/hangar/" (production);
-// the site-dev branch builds with BASE_PATH=/hangar/dev/ (staging preview).
-const raw = process.env.BASE_PATH || '/hangar/';
+// GitHub Pages organisation site (hangar-ops/hangar-ops.github.io), served at the root.
+// main builds with base "/" (production); the dev branch builds with BASE_PATH=/dev/ (staging preview).
+const raw = process.env.BASE_PATH || '/';
 const base = raw.endsWith('/') ? raw : `${raw}/`;
 
 export default defineConfig({
-  site: 'https://pawansikawat.github.io',
+  site: 'https://hangar-ops.github.io',
   base,
   trailingSlash: 'ignore',
   integrations: [sitemap()],

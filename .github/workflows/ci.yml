@@ -1,0 +1,38 @@
+name: CI
+
+# Tests and builds the site under both bases the deploy uses, and checks every link and asset
+# resolves. Runs on pull requests and on pushes to dev; a push to main is checked by deploy.yml.
+
+on:
+  pull_request:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Test, build and check links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check the workflows
+        run: sh scripts/workflow-check.sh && sh scripts/workflow-check-test.sh
+      - name: Test, build and check links under both bases
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm run check:links
+          BASE_PATH=/dev/ npm run build
+          BASE_PATH=/dev/ npm run check:links

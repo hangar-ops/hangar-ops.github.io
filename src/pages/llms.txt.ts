@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const GH = 'https://github.com/PawanSikawat/hangar';
+const GH = 'https://github.com/hangar-ops/hangar';
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL;

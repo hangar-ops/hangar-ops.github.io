@@ -1,11 +1,11 @@
 // Crawls dist/ and checks that every href, src and srcset points at a file that exists,
 // and that no root-relative path ignores the base.
-// Usage (after the build): BASE_PATH=/hangar/dev/ node scripts/check-links.mjs
+// Usage (after the build): BASE_PATH=/dev/ node scripts/check-links.mjs
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const base = (process.env.BASE_PATH || '/hangar/').replace(/\/?$/, '/');
-const origin = 'https://pawansikawat.github.io';
+const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/');
+const origin = 'https://hangar-ops.github.io';
 const dist = new URL('../dist/', import.meta.url).pathname;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const bad = [];

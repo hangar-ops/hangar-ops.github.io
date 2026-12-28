@@ -1,22 +1,23 @@
-# AGENTS.md: the website (`site/`)
+# AGENTS.md: Hangar's website
 
-Rules for any AI tool or person changing the website. The repository-wide rules are in the root `AGENTS.md`.
+Rules for any AI tool or person changing the website. Hangar's own rules (public text, generic examples,
+no personal details) are in [hangar-ops/hangar's AGENTS.md](https://github.com/hangar-ops/hangar/blob/main/AGENTS.md) and apply here too.
 
 ## Branches and deploys
 
-- `main` is production: https://pawansikawat.github.io/hangar/ (base `/hangar/`).
-- `site-dev` is the staging preview: https://pawansikawat.github.io/hangar/dev/ (base `/hangar/dev/`).
+- `main` is production: https://hangar-ops.github.io/ (base `/`).
+- `dev` is the staging preview: https://hangar-ops.github.io/dev/ (base `/dev/`).
   It may not exist; then only production ships.
-- Site changes land on `site-dev` first, are reviewed on the preview, and are promoted by a pull request from
-  `site-dev` to `main`. Do not open feature branch to `main` pull requests for the site: that makes the two
-  branches diverge. If they diverge, fast-forward `site-dev` to `main` once, then resume.
-- `.github/workflows/site.yml` builds both and publishes them together. It runs only from `main`'s copy of
-  the workflow (a push to `main` touching `site/`, every six hours, or by hand), never from `site-dev`:
-  a `site-dev` push cannot change what deploys. After pushing `site-dev`, run
-  `gh workflow run site.yml --ref main` (or wait up to six hours). The six-hourly run keeps `/changelog`
+- Site changes land on `dev` first, are reviewed on the preview, and are promoted by a pull request from
+  `dev` to `main`. Do not open feature branch to `main` pull requests for the site: that makes the two
+  branches diverge. If they diverge, fast-forward `dev` to `main` once, then resume.
+- `.github/workflows/deploy.yml` builds both and publishes them together. It runs only from `main`'s copy of
+  the workflow (a push to `main`, every six hours, or by hand), never from `dev`:
+  a `dev` push cannot change what deploys. After pushing `dev`, run
+  `gh workflow run deploy.yml --ref main` (or wait up to six hours). The six-hourly run keeps `/changelog`
   following the GitHub releases (a `release` trigger would run on a tag ref, which the `github-pages`
   environment refuses).
-- The `site-dev` code is built in its own job with no permissions and no token. Production files come only
+- The `dev` code is built in its own job with no permissions and no token. Production files come only
   from `main`'s build, and the preview is copied only into `dev/`, with symlinks rejected. The preview's
   changelog uses the anonymous GitHub API and may show the "could not be loaded" line when it is rate-limited.
   The production build (token set) fails instead, so a GitHub outage never replaces the live changelog with an empty one.
@@ -32,21 +33,21 @@ Check before pushing, under both bases:
 
 ```sh
 npm run build && npm run check:links
-BASE_PATH=/hangar/dev/ npm run build && BASE_PATH=/hangar/dev/ npm run check:links
+BASE_PATH=/dev/ npm run build && BASE_PATH=/dev/ npm run check:links
 npm test
 ```
 
 ## Content rules
 
-- Say only what the code does. The sources are `README.md` and `docs/`; quote their wording, do not extend it.
+- Say only what the code does. The sources are Hangar's `README.md` and `docs/`; quote their wording, do not extend it.
 - Generic examples only: no real people, and none of the owner's own work or projects.
 - Do not copy the docs: `/docs` links to them on GitHub.
-- A screenshot comes from `docs/assets/screens` (light and dark). Wording shown in a "quote" is from the docs or
+- A screenshot comes from Hangar's `docs/assets/screens` (light and dark). Wording shown in a "quote" is from the docs or
   marked as in the style of the app.
 
 ## Workflow rules
 
-The workflow follows the repository's rules (`.agents/rules/releasing.md`): every `uses:` pinned to a full commit
+The workflows follow Hangar's rules (its `.agents/rules/releasing.md`): every `uses:` pinned to a full commit
 SHA with the version as a trailing comment, first-party `actions/*` only, `contents: read` by default with
 `pages: write` and `id-token: write` only on the deploy job, which has no `run:` step, checkout or local action.
 Run `sh scripts/workflow-check.sh` and `sh scripts/workflow-check-test.sh` after editing it.

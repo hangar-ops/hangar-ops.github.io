@@ -1,5 +1,5 @@
 // Hangar's changelog is its GitHub releases, read at build time.
-export const REPO = 'PawanSikawat/hangar';
+export const REPO = 'hangar-ops/hangar';
 const API = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
 
 export const esc = (s) =>
@@ -85,7 +85,7 @@ export function group(releases) {
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// A production build (GITHUB_TOKEN set, as in site.yml) throws when GitHub cannot be read, so the
+// A production build (GITHUB_TOKEN set, as in deploy.yml) throws when GitHub cannot be read, so the
 // deploy is skipped and the last good site stays; a dev preview shows what it could read and a note.
 // Each page is tried twice, and pages already read are kept.
 export async function loadReleases(fetcher = fetch, wait = pause) {
