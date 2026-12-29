@@ -41,7 +41,7 @@ npm test
 
 - Say only what the code does. The sources are Hangar's `README.md` and `docs/`; quote their wording, do not extend it.
 - Generic examples only: no real people, and none of the owner's own work or projects.
-- Do not copy the docs: `/docs` links to them on GitHub.
+- Do not copy the docs: `/docs` links to the docs site at `/hangar/`, built from Hangar's `docs/`.
 - A screenshot comes from Hangar's `docs/assets/screens` (light and dark). Wording shown in a "quote" is from the docs or
   marked as in the style of the app.
 
