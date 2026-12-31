@@ -65,6 +65,8 @@ jobs:
           BASE_PATH: /
           # Read-only: /changelog is built from hangar-ops/hangar's releases.
           GITHUB_TOKEN: ${{ github.token }}
+          # Cloudflare Web Analytics token, production only; unset means no analytics script.
+          CF_WEB_ANALYTICS_TOKEN: ${{ secrets.CF_WEB_ANALYTICS_TOKEN }}
         run: |
           npm ci
           npm test

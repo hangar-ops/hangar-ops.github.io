@@ -16,6 +16,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(`${base}og.png`, Astro.site).href;
 // The staging preview must not be indexed next to production.
 const isPreview = base.endsWith('/dev/');
+// Cookieless page-view counts (Cloudflare Web Analytics), production only. The token comes from the
+// CF_WEB_ANALYTICS_TOKEN build variable; without it (the preview, a local build) no script is added.
+const cfAnalyticsToken = isPreview ? '' : import.meta.env.CF_WEB_ANALYTICS_TOKEN || '';
 
 const fonts = `
 @font-face { font-family: 'Geist'; src: url('${base}fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; font-style: normal; }
@@ -81,6 +84,15 @@ const jsonLd = {
     <link rel="preload" href={`${base}fonts/GeistMono-Variable.woff2`} as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+    {cfAnalyticsToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
